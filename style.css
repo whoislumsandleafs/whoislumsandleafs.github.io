@@ -38,3 +38,37 @@
 .archive-section .alien-decal{transform-origin:50% 55%;animation:ll-saucer-sway 8s ease-in-out infinite}
 @keyframes ll-saucer-sway{0%,100%{transform:translateX(-2px) rotate(-2deg)}50%{transform:translateX(2px) rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){.sky-symbol,.archive-section .alien-decal{animation:none;transform:none;opacity:.19}.archive-section .alien-decal{opacity:1}}
+
+/* V0.2.8: a recovered transmission and gently visible cosmic motion. */
+.sky-symbol{opacity:.26}
+@keyframes ll-twinkle{
+  0%,100%{opacity:.18;transform:translateY(1px)}
+  50%{opacity:.43;transform:translateY(-3px)}
+}
+@keyframes ll-note-drift{
+  0%,100%{transform:translate(-2px,2px);opacity:.23}
+  50%{transform:translate(2px,-4px);opacity:.39}
+}
+.status-side{opacity:.37;animation:ll-status-float 7.5s ease-in-out -2s infinite}
+.status-side:last-child{animation-direction:reverse;animation-delay:-4.5s}
+@keyframes ll-status-float{
+  0%,100%{transform:translateY(1px);opacity:.29}
+  50%{transform:translateY(-3px);opacity:.55}
+}
+.archive-section .alien-decal{animation:ll-saucer-sway 6s ease-in-out infinite}
+@keyframes ll-saucer-sway{
+  0%,100%{transform:translate(-4px,1px) rotate(-3deg)}
+  50%{transform:translate(4px,-3px) rotate(3deg)}
+}
+.signal-online{margin-top:23px;padding:15px 16px 16px;border:2px solid var(--ink);background:var(--ll-light-grey);color:var(--ink)}
+.signal-online .signal-dot{background:var(--ll-cactus-green)}
+.signal-description{margin-top:6px;font-size:13px}
+.signal-online .service-grid{margin-top:13px;gap:8px}
+.signal-online .service-grid a{min-height:44px;align-items:center;padding:10px 11px;background:var(--ll-blue);color:white;transition:background-color .2s,color .2s}
+.signal-online .service-grid a:hover,.signal-online .service-grid a:focus-visible{background:var(--ll-yellow);color:var(--ink)}
+@media(max-width:350px){.signal-online .service-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  .sky-symbol,.status-side,.archive-section .alien-decal{animation:none;transform:none}
+  .sky-symbol{opacity:.26}.status-side{opacity:.42}.archive-section .alien-decal{opacity:1}
+  .signal-online .service-grid a{transition:none}
+}
